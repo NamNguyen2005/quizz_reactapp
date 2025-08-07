@@ -146,49 +146,33 @@ export const QuizInterface: React.FC<QuizInterfaceProps> = ({
         answers={answers}
       />
 
-      {/* Question Card */}
-      <QuestionCard
-        question={{
-          ...currentQ,
-          userAnswer: answers[currentQ.id],
-        }}
-        questionNumber={currentQuestion + 1}
-        onAnswerChange={handleAnswerChange}
-      />
+      {/* Hiển thị tất cả các câu hỏi */}
+      <div className="space-y-6">
+        {questions.map((q, idx) => (
+          <QuestionCard
+            key={q.id}
+            question={{
+              ...q,
+              userAnswer: answers[q.id],
+            }}
+            questionNumber={idx + 1}
+            onAnswerChange={handleAnswerChange}
+          />
+        ))}
+      </div>
 
-      {/* Navigation */}
-      <Card className="mt-4">
-        <div className="flex justify-between items-center">
+      {/* Nút nộp bài */}
+      <Card className="mt-8">
+        <div className="flex justify-center">
           <Button
-            icon={<LeftOutlined />}
-            onClick={handlePrevious}
-            disabled={currentQuestion === 0}
-            size="large"
-          >
-            Previous
-          </Button>
-
-          <Space>
-            <Button
-              type="primary"
-              danger
-              onClick={handleSubmitQuiz}
-              loading={isSubmitting}
-              size="large"
-              icon={<CheckCircleOutlined />}
-            >
-              Submit Quiz
-            </Button>
-          </Space>
-
-          <Button
-            icon={<RightOutlined />}
-            onClick={handleNext}
-            disabled={currentQuestion === questions.length - 1}
-            size="large"
             type="primary"
+            danger
+            onClick={handleSubmitQuiz}
+            loading={isSubmitting}
+            size="large"
+            icon={<CheckCircleOutlined />}
           >
-            Next
+            Submit Quiz
           </Button>
         </div>
       </Card>
